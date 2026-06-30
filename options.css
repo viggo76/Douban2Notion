@@ -8,7 +8,7 @@ body {
 }
 
 .container {
-  max-width: 520px;
+  max-width: 560px;
   margin: 40px auto;
   background: #fff;
   border-radius: 8px;
@@ -36,26 +36,97 @@ h1 { font-size: 22px; margin-bottom: 8px; }
   border-color: #4a90d9;
   box-shadow: 0 0 0 2px rgba(74,144,217,0.2);
 }
+.form-group input[readonly] {
+  background: #f9f9f9;
+  color: #666;
+}
 
 .hint { display: block; margin-top: 6px; font-size: 12px; color: #999; }
 .hint a { color: #4a90d9; }
 
+/* Mode switch */
+.mode-switch {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.mode-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: #f9f9f9;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: #666;
+}
+.mode-btn:first-child { border-right: 1px solid #ddd; }
+.mode-btn.active {
+  background: #4a90d9;
+  color: #fff;
+}
+.mode-btn:hover:not(.active) { background: #eee; }
+
+.mode-section.hidden { display: none; }
+
+/* Database schemas side by side */
+.db-schemas {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.schema-col {
+  flex: 1;
+  min-width: 0;
+}
+.schema-col h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #555;
+}
+
 .props-table {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 6px;
+  gap: 4px;
   background: #f9f9f9;
   border-radius: 6px;
-  padding: 10px 12px;
+  padding: 8px 10px;
 }
 .props-table span {
-  padding: 4px 8px;
+  padding: 3px 6px;
   background: #eef4fb;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 11px;
   text-align: center;
   color: #4a6fa5;
+  line-height: 1.4;
 }
+
+/* Create button */
+#createBtn {
+  padding: 10px 28px;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#createBtn:hover { background: #256d29; }
+#createBtn:disabled { background: #a5d6a7; cursor: not-allowed; }
+
+#createStatus { font-size: 13px; margin-left: 12px; }
+#createStatus.success { color: #2e7d32; }
+#createStatus.error { color: #c62828; }
+
+/* Created IDs */
+#createdIds { margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; }
 
 .actions { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
 

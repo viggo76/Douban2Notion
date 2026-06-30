@@ -16,31 +16,82 @@
       <span class="hint">在 <a href="https://www.notion.so/my-integrations" target="_blank">notion.so/my-integrations</a> 创建机器人后获取（图书和影视共用）</span>
     </div>
 
-    <div class="form-group">
-      <label for="bookDatabaseId">图书 Database ID</label>
-      <input type="text" id="bookDatabaseId" placeholder="例如：19**********************77">
-      <span class="hint">你的「图书」Database 页面 URL 中最后一串字符</span>
+    <!-- Mode switch -->
+    <div class="mode-switch">
+      <button id="modeAuto" class="mode-btn">自动创建数据库</button>
+      <button id="modeManual" class="mode-btn">连接现有数据库</button>
     </div>
-    <div class="form-group">
-      <label>需要的「图书」Database 属性</label>
-      <div class="props-table">
-        <span>名称 (Title)</span><span>作者 (Select)</span><span>豆瓣评分 (Number)</span>
-        <span>简介 (Rich text)</span><span>出版社 (Select)</span><span>页数 (Number)</span>
-        <span>封面图片 (Files)</span>
+
+    <!-- Auto-create mode -->
+    <div id="autoSection" class="mode-section hidden">
+      <div class="form-group">
+        <label for="parentPageId">父页面 ID</label>
+        <input type="text" id="parentPageId" placeholder="页面 URL 中最后一串字符，如 12**********************34">
+        <span class="hint">数据库将创建在该页面内。请先将机器人添加到该页面的 Connections 中（页面右上角 ... → Connections → 选择你的机器人）</span>
+      </div>
+
+      <div class="db-schemas">
+        <div class="schema-col">
+          <h3>「图书」Database 将自动创建</h3>
+          <div class="props-table">
+            <span>名称 (Title)</span><span>作者 (Select)</span><span>豆瓣评分 (Number)</span>
+            <span>简介 (Rich text)</span><span>出版社 (Select)</span><span>页数 (Number)</span>
+            <span>封面图片 (Files)</span>
+          </div>
+        </div>
+        <div class="schema-col">
+          <h3>「影视库」Database 将自动创建</h3>
+          <div class="props-table">
+            <span>名称 (Title)</span><span>导演 (Multi-select)</span><span>类型 (Multi-select)</span>
+            <span>地区 (Select)</span><span>豆瓣评分 (Number)</span><span>上映日期 (Date)</span>
+            <span>简介 (Rich text)</span><span>封面 (Files)</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="createBtn">创建数据库</button>
+      <span id="createStatus"></span>
+
+      <div id="createdIds" class="hidden">
+        <div class="form-group">
+          <label>图书 Database ID（已自动填入）</label>
+          <input type="text" id="autoBookDbId" readonly>
+        </div>
+        <div class="form-group">
+          <label>影视库 Database ID（已自动填入）</label>
+          <input type="text" id="autoFilmDbId" readonly>
+        </div>
       </div>
     </div>
 
-    <div class="form-group">
-      <label for="filmDatabaseId">影视库 Database ID</label>
-      <input type="text" id="filmDatabaseId" placeholder="例如：17**********************a3">
-      <span class="hint">你的「影视库」Database 页面 URL 中最后一串字符</span>
-    </div>
-    <div class="form-group">
-      <label>需要的「影视库」Database 属性</label>
-      <div class="props-table">
-        <span>名称 (Title)</span><span>导演 (Multi-select)</span><span>类型 (Multi-select)</span>
-        <span>地区 (Select)</span><span>豆瓣评分 (Number)</span><span>上映日期 (Date)</span>
-        <span>简介 (Rich text)</span><span>封面 (Files)</span>
+    <!-- Manual mode -->
+    <div id="manualSection" class="mode-section">
+      <div class="form-group">
+        <label for="bookDatabaseId">图书 Database ID</label>
+        <input type="text" id="bookDatabaseId" placeholder="例如：19**********************77">
+        <span class="hint">你的「图书」Database 页面 URL 中最后一串字符</span>
+      </div>
+      <div class="form-group">
+        <label>需要的「图书」Database 属性</label>
+        <div class="props-table">
+          <span>名称 (Title)</span><span>作者 (Select)</span><span>豆瓣评分 (Number)</span>
+          <span>简介 (Rich text)</span><span>出版社 (Select)</span><span>页数 (Number)</span>
+          <span>封面图片 (Files)</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="filmDatabaseId">影视库 Database ID</label>
+        <input type="text" id="filmDatabaseId" placeholder="例如：17**********************a3">
+        <span class="hint">你的「影视库」Database 页面 URL 中最后一串字符</span>
+      </div>
+      <div class="form-group">
+        <label>需要的「影视库」Database 属性</label>
+        <div class="props-table">
+          <span>名称 (Title)</span><span>导演 (Multi-select)</span><span>类型 (Multi-select)</span>
+          <span>地区 (Select)</span><span>豆瓣评分 (Number)</span><span>上映日期 (Date)</span>
+          <span>简介 (Rich text)</span><span>封面 (Files)</span>
+        </div>
       </div>
     </div>
 

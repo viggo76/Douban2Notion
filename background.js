@@ -145,9 +145,87 @@ async function saveFilm(film, token, databaseId) {
   return res.json();
 }
 
+// ===== Auto-create databases =====
+
+const BOOK_DB_SCHEMA = {
+  '名称': { title: {} },
+  '作者': { select: {} },
+  '简介': { rich_text: {} },
+  '出版社': { select: {} },
+  '豆瓣评分': { number: { format: 'number' } },
+  '封面图片': { files: {} },
+  '页数': { number: { format: 'number' } },
+};
+
+const FILM_DB_SCHEMA = {
+  '名称': { title: {} },
+  '导演': { multi_select: {} },
+  '类型': { multi_select: {} },
+  '地区': { select: {
+    options: [
+      { name: '大陆', color: 'red' },
+      { name: '韩国', color: 'gray' },
+      { name: '日本', color: 'blue' },
+      { name: '美国', color: 'brown' },
+    ]
+  }},
+  '豆瓣评分': { number: { format: 'number' } },
+  '上映日期': { date: {} },
+  '简介': { rich_text: {} },
+  '封面': { files: {} },
+};
+
+async function createDatabases(token, parentPageId) {
+  const [bookRes, filmRes] = await Promise.all([
+    fetch(`${API}/databases`, {
+      method: 'POST',
+      headers: h(token, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        parent: { type: 'page_id', page_id: parentPageId },
+        title: [{ type: 'text', text: { content: '图书' } }],
+        properties: BOOK_DB_SCHEMA,
+      }),
+    }),
+    fetch(`${API}/databases`, {
+      method: 'POST',
+      headers: h(token, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        parent: { type: 'page_id', page_id: parentPageId },
+        title: [{ type: 'text', text: { content: '影视库' } }],
+        properties: FILM_DB_SCHEMA,
+      }),
+    }),
+  ]);
+
+  if (!bookRes.ok) {
+    const e = await bookRes.json().catch(() => ({}));
+    throw new Error('图书 ' + (e.message || `API ${bookRes.status}`));
+  }
+  if (!filmRes.ok) {
+    const e = await filmRes.json().catch(() => ({}));
+    throw new Error('影视库 ' + (e.message || `API ${filmRes.status}`));
+  }
+
+  const bookData = await bookRes.json();
+  const filmData = await filmRes.json();
+  return { bookDatabaseId: bookData.id, filmDatabaseId: filmData.id };
+}
+
 // ===== Router =====
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.type === 'DO_CREATE_DATABASES') {
+    (async () => {
+      const { parentPageId, token } = message;
+      if (!token) throw new Error('请先填写 Notion Token');
+      if (!parentPageId) throw new Error('请填写父页面 ID');
+      return createDatabases(token, parentPageId);
+    })()
+      .then((r) => sendResponse({ success: true, result: r }))
+      .catch((err) => sendResponse({ success: false, error: err.message }));
+    return true;
+  }
+
   if (message.type === 'DO_SAVE') {
     (async () => {
       const { notionToken, bookDatabaseId, filmDatabaseId } =
