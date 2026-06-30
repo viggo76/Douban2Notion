@@ -9,7 +9,7 @@
 ### 1. 获取源码
 
 ```shell
-git clone <repo-url>
+git clone git@github.com:viggo76/Douban2Notion.git
 ```
 
 或者直接下载 ZIP 并解压。
