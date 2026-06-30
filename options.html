@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Douban2Notion 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Douban2Notion 设置</h1>
+    <p class="desc">配置 Notion 集成信息，将豆瓣图书/影视数据同步到你的 Notion Database。</p>
+
+    <div class="form-group">
+      <label for="token">Notion Integration Token</label>
+      <input type="password" id="token" placeholder="secret_..." autocomplete="off">
+      <span class="hint">在 <a href="https://www.notion.so/my-integrations" target="_blank">notion.so/my-integrations</a> 创建机器人后获取（图书和影视共用）</span>
+    </div>
+
+    <div class="form-group">
+      <label for="bookDatabaseId">图书 Database ID</label>
+      <input type="text" id="bookDatabaseId" placeholder="例如：19**********************77">
+      <span class="hint">你的「图书」Database 页面 URL 中最后一串字符</span>
+    </div>
+    <div class="form-group">
+      <label>需要的「图书」Database 属性</label>
+      <div class="props-table">
+        <span>名称 (Title)</span><span>作者 (Select)</span><span>豆瓣评分 (Number)</span>
+        <span>简介 (Rich text)</span><span>出版社 (Select)</span><span>页数 (Number)</span>
+        <span>封面图片 (Files)</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="filmDatabaseId">影视库 Database ID</label>
+      <input type="text" id="filmDatabaseId" placeholder="例如：17**********************a3">
+      <span class="hint">你的「影视库」Database 页面 URL 中最后一串字符</span>
+    </div>
+    <div class="form-group">
+      <label>需要的「影视库」Database 属性</label>
+      <div class="props-table">
+        <span>名称 (Title)</span><span>导演 (Multi-select)</span><span>类型 (Multi-select)</span>
+        <span>地区 (Select)</span><span>豆瓣评分 (Number)</span><span>上映日期 (Date)</span>
+        <span>简介 (Rich text)</span><span>封面 (Files)</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn">保存设置</button>
+      <span id="status"></span>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
