@@ -93,6 +93,8 @@ git clone git@github.com:viggo76/Douban2Notion.git
 | 地区 | Select（建议设选项：大陆、韩国、日本、美国） |
 | 豆瓣评分 | Number |
 | 上映日期 | Date |
+| 集数 | Number |
+| 种类 | Select（选项：电影、电视剧、综艺、动漫） |
 | 简介 | Rich text |
 | 封面 | Files |
 
@@ -122,7 +124,7 @@ git clone git@github.com:viggo76/Douban2Notion.git
 
 1. 打开任意豆瓣影视详情页（电影/电视剧/综艺/动漫均可），例如 `movie.douban.com/subject/*******/`
 2. 点击 Chrome 右上角工具栏的 **Douban2Notion 插件图标**
-3. 弹窗会自动展示当前页面的影视信息：封面、名称、豆瓣评分、导演、类型、地区、上映日期
+3. 弹窗会自动展示当前页面的影视信息：封面、名称、豆瓣评分、导演、类型、地区、上映日期、集数、种类
 4. 确认信息无误后，点击 **"保存到 Notion"**
 5. 看到 **"保存成功！"** 提示即完成。打开 Notion 的「影视库」Database 即可看到新条目
 
@@ -136,7 +138,7 @@ git clone git@github.com:viggo76/Douban2Notion.git
 
 ### 影视
 
-名称、封面图片、豆瓣评分、导演、类型、地区、上映日期、简介
+名称、封面图片、豆瓣评分、导演、类型、地区、上映日期、集数、种类、简介
 
 ## 注意事项
 
@@ -144,4 +146,4 @@ git clone git@github.com:viggo76/Douban2Notion.git
 2. 封面图片以外部链接形式存储在 Files 属性中（图片仍托管在豆瓣 CDN），如果豆瓣限制外链，Notion 中可能无法直接显示图片预览，但点击属性中的文件仍可查看原始图片。
 3. 影视类型和导演以 Multi-select 形式存储，豆瓣中用 `/` 分隔的多个值会自动拆分为多个选项。
 4. 地区字段仅当豆瓣"制片国家/地区"标注为「中国大陆 / 韩国 / 日本 / 美国」时才会自动填充，其他地区暂不映射。
-5. 豆瓣影视详情页的 URL 统一为 `movie.douban.com/subject/*`，涵盖电影、电视剧、综艺、动漫等所有影视类型，插件不做区分。
+5. 豆瓣影视详情页的 URL 统一为 `movie.douban.com/subject/*`，涵盖电影、电视剧、综艺、动漫等所有影视类型。插件会根据 `集数` 和 `类型` 字段自动推断种类（电影/电视剧/综艺/动漫），可保存后手动修正。

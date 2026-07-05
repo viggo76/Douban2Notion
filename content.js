@@ -77,6 +77,8 @@ function scrapeFilm() {
   data.genre = infoMap['类型'] || '';
   data.region = infoMap['制片国家/地区'] || '';
   data.releaseDate = infoMap['上映日期'] || '';
+  data.episodes = parseInt(infoMap['集数']) || 0;
+  data.category = determineCategory(infoMap);
 
   data.doubanUrl = url;
   cachedData = data;
@@ -101,6 +103,19 @@ function scrapeFilmSummary() {
     }
   }
   return '';
+}
+
+function determineCategory(infoMap) {
+  const genre = infoMap['类型'] || '';
+  const hasEpisodes = !!infoMap['集数'];
+
+  if (hasEpisodes) {
+    if (/真人秀|脱口秀|歌舞|纪录片/.test(genre)) return '综艺';
+    if (/动画/.test(genre)) return '动漫';
+    return '电视剧';
+  }
+  if (/动画/.test(genre)) return '动漫';
+  return '电影';
 }
 
 // ===== Shared =====

@@ -121,6 +121,16 @@ async function saveFilm(film, token, databaseId) {
     props['上映日期'] = { date: { start: releaseDate } };
   }
 
+  // 集数 (number)
+  if (film.episodes) {
+    props['集数'] = { number: film.episodes };
+  }
+
+  // 种类 (select) — 电影/电视剧/综艺/动漫
+  if (film.category) {
+    props['种类'] = { select: { name: film.category } };
+  }
+
   // 简介 (rich_text)
   if (film.summary) {
     props['简介'] = { rich_text: [{ text: { content: film.summary } }] };
@@ -171,6 +181,15 @@ const FILM_DB_SCHEMA = {
   }},
   '豆瓣评分': { number: { format: 'number' } },
   '上映日期': { date: {} },
+  '集数': { number: { format: 'number' } },
+  '种类': { select: {
+    options: [
+      { name: '电影', color: 'blue' },
+      { name: '电视剧', color: 'green' },
+      { name: '综艺', color: 'orange' },
+      { name: '动漫', color: 'purple' },
+    ]
+  }},
   '简介': { rich_text: {} },
   '封面': { files: {} },
 };
